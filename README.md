@@ -36,8 +36,7 @@ Steam library analysis + Web search + LLM reasoning to provide personalized game
 ### Prerequisites
 
 - Python 3.12+
-- [uv](https://github.com/astral-sh/uv) package manager
-- API Keys: SambaNova Cloud or OpenAI, Serper (optional)
+- API Keys: SambaNova Cloud or OpenAI, Serper (optional), Steam API (optional for import feature)
 
 ### Installation
 
@@ -45,11 +44,17 @@ Steam library analysis + Web search + LLM reasoning to provide personalized game
 git clone https://github.com/YOUR_USERNAME/GameRecommendBackend.git
 cd GameRecommendBackend
 
-# Create virtual environment with Python 3.12
-uv venv --python 3.12
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# Windows:
+venv\Scripts\activate
+# Linux/Mac:
+source venv/bin/activate
 
 # Install dependencies
-uv pip install -r requirements.txt
+pip install -r requirements.txt
 
 # Configure environment
 cp .env.example .env
@@ -74,12 +79,21 @@ OPENAI_MODEL=gpt-4o-mini
 
 # Web Search (Serper)
 SERPER_API_KEY=your_key_here
+
+# Steam Import (optional)
+STEAM_API_KEY=your_key_here
 ```
 
 ### Run Locally
 
+**Option 1: Using the run script (recommended)**
 ```bash
-uv run uvicorn app.api.main:app --reload --port 8000
+python run_local.py
+```
+
+**Option 2: Using uvicorn directly**
+```bash
+uvicorn app.api.main:app --reload --port 8000
 ```
 
 Access API docs: http://localhost:8000/docs
@@ -129,11 +143,9 @@ Import games from Steam library.
 
 ## AWS Lambda Deployment
 
-The project includes Docker configuration for AWS Lambda deployment:
+The project includes Docker configuration for AWS Lambda deployment with Mangum adapter.
 
-```bash
-./docker-deploy.ps1
-```
+See `Dockerfile` and `app/api/main.py` for Lambda handler configuration.
 
 ## Tech Stack
 
